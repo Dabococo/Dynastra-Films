@@ -63,7 +63,7 @@ export default function HomeOverview() {
                     <h3 className="service-title">{s.title}</h3>
                     <div className="service-sub">{s.subtitle}</div>
                     <p className="service-desc">{s.description}</p>
-                    <Link className="link-underline" to={`/${s.id}`}>
+                    <Link className="link-underline" to={s.href || `/${s.id}`}>
                       {s.cta} →
                     </Link>
                   </div>

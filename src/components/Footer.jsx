@@ -31,6 +31,8 @@ export default function Footer() {
           <div className="footer-note">
             © {new Date().getFullYear()} Dynastra Films
             <br />
+            <Link to="/mentions-legales">Mentions légales</Link>
+            <br />
             Tous droits réservés
           </div>
         </div>

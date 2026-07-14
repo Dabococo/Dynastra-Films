@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { hero } from '../data/content'
+import { waitForIntro } from '../lib/intro'
 
 export default function Hero() {
   const root = useRef(null)
@@ -29,6 +30,7 @@ export default function Hero() {
 
   useLayoutEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let cancelWait = null
     const ctx = gsap.context(() => {
       if (reduce) {
         gsap.set('.cine-stage', { opacity: 1 })
@@ -46,7 +48,9 @@ export default function Hero() {
       gsap.set('.stage-dark', { '--reveal': 0 })
       gsap.set('.hero-embers', { opacity: 0 })
 
-      const tl = gsap.timeline()
+      // Timeline en attente : elle démarre quand l'intro clap est terminée
+      // (immédiatement si l'intro ne joue pas)
+      const tl = gsap.timeline({ paused: true })
 
       // 1) Le plan de fond apparaît, encore plongé dans le noir
       tl.to('.cine-stage', { opacity: 1, duration: 1.2, ease: 'power2.out', delay: 0.2 })
@@ -61,8 +65,13 @@ export default function Hero() {
         .from('.hero-actions .btn', { opacity: 0, y: 20, duration: 0.8, ease: 'power2.out', stagger: 0.1 }, '-=0.45')
         .from('.hero-meta', { opacity: 0, x: 20, duration: 0.8, ease: 'power2.out' }, '-=0.6')
         .from('.scroll-cue', { opacity: 0, duration: 0.6 }, '-=0.3')
+
+      cancelWait = waitForIntro(() => tl.play())
     }, root)
-    return () => ctx.revert()
+    return () => {
+      cancelWait?.()
+      ctx.revert()
+    }
   }, [])
 
   return (

@@ -1,5 +1,9 @@
-import Footer from '../components/Footer'
+import { useEffect } from 'react'
 
 export default function ContactPage() {
-  return <Footer />
+  useEffect(() => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+  }, [])
+
+  return null
 }
